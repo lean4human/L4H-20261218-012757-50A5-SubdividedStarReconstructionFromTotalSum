@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Bound zero is included, so ell is at least one and k at least two. Equal arm lengths are allowed. The formula places no extra restrictions on ell, such as a specified arithmetic progression.",
+      "clause": "unbounded_family",
+      "conclusion": "The target asks whether such an unbounded family reconstructs all admissible labelings for every finite alphabet. Proving its negation answers this precise reading negatively.",
+      "definitions": "The nonnegative integer B corresponds to bound : ℕ. The positive integers k and ell are represented without loss as naturals under 1 < k and bound < ell.",
+      "dependencies": "Section 6, printed page 28, supplies the question. Section 1.3 defines the stars; the explicit manuscript quantifiers agree with the independent-sum-scope note.",
+      "hypotheses": "Section 6 asks for a subdivided star with k > 1 when ell can be large and suggests restricting k compared to ell. The manuscript and Chinese metadata explicitly choose the fixed-k unbounded interpretation.",
+      "nonvacuity": "The numeric conditions are jointly satisfiable, for example k = 2 and ell = bound + 1 for every bound. The reconstruction requirement is substantive.",
+      "quantifiers": "The outer existential chooses one natural k with 1 < k, before every natural bound. For each bound there must be a third-arm length ell strictly greater than it. Thus one fixed second arm admits an unbounded set of good third-arm lengths.",
+      "scope_and_credit": "Dailly and Lehtilä posed the question in v1. The later written proof covers every fixed k > 1. Specialized collisions on an unbounded subsequence at k = 4 leave other k and other lengths open.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A length-one arm consists of one vertex adjacent to the center. Every vertex at zero-based position j has distance j + 1 from the center. For positive lengths the center uniquely has degree three.",
+      "clause": "spider_graph",
+      "conclusion": "The adjacency specification gives exactly the graph used for both labelings. Symmetry follows by reversing the endpoints and looplessness by impossibility of consecutive equal natural positions.",
+      "definitions": "Option adds one center, none, to arm-position pairs. Each position is below the arm length. Arm vertices are adjacent precisely on the same arm at consecutive positions, and the center is joined to every position zero.",
+      "dependencies": "The finite Option and Sigma types and Mathlib SimpleGraph model finite simple graphs. Formal elaboration is a later server-side check.",
+      "hypotheses": "Section 1.3, printed page 4, defines the simple connected unweighted subdivided star as paths with the specified vertex counts attached to a center. Every permitted arm is nonempty, making this graph connected.",
+      "nonvacuity": "For lengths 1, 2, 8 the graph has one center and eleven arm vertices, all linked to the center by their own branch paths.",
+      "quantifiers": "The dependent vertex type and graph are defined for each length vector and instantiated under the outer length assumptions. Both labelings range over the whole finite vertex type.",
+      "scope_and_credit": "The graph notation is from Dailly and Lehtilä, Section 1.3. Its center and distances also justify the general written disproof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The second arm cannot have length one. Equal second and third arm lengths are allowed, and the isomorphism clause includes any resulting arm symmetries.",
+      "clause": "arm_lengths",
+      "conclusion": "The instantiated graph is exactly the subdivided star with the specified three lengths in both manuscript languages and the target.",
+      "definitions": "The entries of ![1, k, ell] in Fin 3 give the three numbers of vertices outside the central vertex, as specified in Section 1.3.",
+      "dependencies": "Mathlib.Data.Fin.VecNotation supplies the vector notation and the frozen Vertex and spider definitions interpret its entries.",
+      "hypotheses": "The first arm has length one, the second length greater than one, and the third positive length exceeding the bound. All three arms exist.",
+      "nonvacuity": "For lengths 1, 2, 3 there are seven vertices, a center and the three paths with their respective numbers of vertices.",
+      "quantifiers": "The length vector depends on the existential k and ell chosen for the bound. The same vector is used for all alphabets and both labelings.",
+      "scope_and_credit": "The specialized k = 4 and ell = 20m + 7 family is included but the frozen target covers all k > 1 and arbitrary lengths above each bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The minimum q = 2 is allowed and q = 0 or 1 excluded. Unused symbols are allowed. Binary red and blue suffice for the disproof.",
+      "clause": "finite_alphabet",
+      "conclusion": "All labelings over the same alphabet and graph are tested for reconstructability, with equality of named symbols at corresponding vertices.",
+      "definitions": "Every finite alphabet of cardinality q is bijective to Fin q. Transporting labels by that bijection just permutes composition coordinates and preserves label-isomorphism.",
+      "dependencies": "The finite type Fin q is a standard enumeration of q symbols. Transport along a bijection establishes equivalence with an arbitrary finite alphabet.",
+      "hypotheses": "Definition 1 on page 3 uses an alphabet of at least two symbols and a vertex labeling into it. Neither the definition nor the manuscript imposes surjectivity.",
+      "nonvacuity": "Constant maps into Fin 2 and colorings with one selected vertex labeled 0 and the rest 1 exist on every admissible graph.",
+      "quantifiers": "After selecting the graph, every natural q with 2 ≤ q and every pair of vertex-to-Fin q functions are quantified. The graph cannot depend on q or the labels.",
+      "scope_and_credit": "The alphabet convention is Definition 1 of the source. The general written argument uses q = 2 to violate the universal requirement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singletons and the full connected graph contribute. Empty sets are excluded. Distinct subgraphs with the same composition are counted separately.",
+      "clause": "composition_count",
+      "conclusion": "Each connected induced vertex set contributes its exact multiplicity of the selected symbol, giving the sum of occurrences over these subgraphs.",
+      "definitions": "The inner sum contributes one for each vertex bearing the selected symbol and zero otherwise, exactly the coordinate n_i of a composition in Definition 1.",
+      "dependencies": "Mathlib finite powersets, induced connectedness and finite sums implement the count. The fixed upstream singleA_count and printedSumComposition_singleA_eq_card express the same principle.",
+      "hypotheses": "The outer filter uses induced connectedness on U as a vertex set. Mathlib Connected includes nonemptiness, also used through hConn.nonempty in the pinned upstream aggregation proof.",
+      "nonvacuity": "For a coloring with one red vertex, the red total is the number of connected induced sets containing that vertex. Its singleton contributes one.",
+      "quantifiers": "The definition takes a finite vertex type, a graph, a labeling and one symbol. It is evaluated in the target for each labeling as a function of the symbol.",
+      "scope_and_credit": "The counts are from Dailly and Lehtilä's Definition 1. Trureturing provides a general rooted incidence formula supporting the written proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All sizes, from singleton through the whole graph, contribute natural coordinates. Multiplicity from repeated compositions is respected.",
+      "clause": "single_total",
+      "conclusion": "The observed data is one vector indexed by symbols, which can coincide for labelings having different size-specific observations.",
+      "definitions": "Definition 1 on page 3 prints St as the sum of composition vectors of size t and S as their sum over sizes one through the vertex count. Partitioning by set size gives exactly the target sum.",
+      "dependencies": "The printed Definitions 1 and 2 support the reading. Fixed LiteralSum.lean also explicitly reindexes the size sum over the connected finite vertex sets by sum_connectedSetsAt.",
+      "hypotheses": "The graph is finite and connected. Every connected induced vertex set belongs to one of the size classes from one to the vertex count.",
+      "nonvacuity": "The sum exists for all labelings. Summing its coordinates gives the total cardinality of all connected induced vertex sets, which depends only on the graph.",
+      "quantifiers": "The sum ranges once over all finite connected induced vertex sets regardless of cardinality. There is no retained size index in totalComposition.",
+      "scope_and_credit": "Theorem 21 uses separate size queries. The present question selects the printed single-vector reading. The size-wise and full multiset readings are independent; the cited disproof applies to the aggregate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For two symbols the sum of the red and blue coordinates is fixed by the graph, so agreement in red implies agreement in blue.",
+      "clause": "equal_observation",
+      "conclusion": "Equality entails the obligation to produce a label-preserving graph automorphism. The entire aggregate vector is compared.",
+      "definitions": "Function equality represents equality of every symbol coordinate of the total. The two sums range over sets of the same underlying graph.",
+      "dependencies": "The function equality uses ordinary pointwise extensionality. The label-independent total is justified by summing all symbol occurrences in every connected induced set.",
+      "hypotheses": "The whole-vector equality is the premise of the manuscript's implication, equivalent to the contrapositive of Definition 2 that non-isomorphic labeled copies have different sums.",
+      "nonvacuity": "Identical labelings have equal totals. The written argument supplies distinct colorings with equal totals for each k > 1 and ell ≥ 2(k + 1) + 2.",
+      "quantifiers": "After universally quantifying the labelings, the equality compares two partial applications of totalComposition, which are functions Fin q → ℕ.",
+      "scope_and_credit": "The full written proof warrants the written-proof reference. The upstream equality theorem handles k = 4 and ell = 20m + 7 for m ≥ 1 only.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity and any valid exchange of equal-length arms are allowed. Every automorphism fixes the unique degree-three center and preserves distance from it, ruling out any correspondence of red vertices at different distances.",
+      "clause": "label_isomorphism",
+      "conclusion": "Definition 2 requires different S values for non-isomorphic labeled copies. This is equivalent to the implication from equal S to the existence of a label-preserving isomorphism.",
+      "definitions": "SimpleGraph.Iso is a vertex bijection preserving adjacency in both directions. The equation label₁ v = label₂ (e v) means the two labeled copies are isomorphic.",
+      "dependencies": "Mathlib SimpleGraph.Iso expresses the source's graph isomorphism notion. The written proof uses basic preservation of degree and distance.",
+      "hypotheses": "The graph is fixed and the labelings share the same symbol type. The equality premise requires a label-preserving automorphism with no additional restrictions.",
+      "nonvacuity": "Identical labelings are matched by identity. For k = 2 and ell = 8, unique red vertices at third-arm distances one and two have the same total 56 but cannot correspond under an automorphism.",
+      "quantifiers": "For each pair of equal-total labelings there must exist a graph isomorphism e from the graph to itself. The final label equality is universal over every vertex.",
+      "scope_and_credit": "The published written argument establishes non-isomorphism for all sufficiently large ell at each fixed k > 1. The upstream specialized no_label_iso theorem covers its own family. Complete Lean verification remains pending.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f2c58064875407fcd9cac162380c252fc51913b5949fcf05b7f6fa9970c51ed1",
+  "repository": "lean4human/L4H-20261218-012757-50A5-SubdividedStarReconstructionFromTotalSum",
+  "reviewer_operation": "site-review-VNCwLeQClhgrtn4_G8F9TGnpKL_EbJ4apkvfyrZObgA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The eight clauses cover each substantive element of the manuscript and translation against arXiv:2504.00169v1. Section 6 page 28 supplies the question, Section 1.3 page 4 the graph, and Definitions 1 and 2 page 3 the composition counts and labeled isomorphism criterion. The explicit fixed-k unbounded-ell reading binds the parameters in the same order in both languages and Lean. Definition 1 prints a single sum across sizes. The other information models form independent questions. A proof or negation of the entire frozen positive proposition answers this selected reading. Fix any k > 1 and write c = 2(k + 1). For one-based distance i on the third arm, 1 ≤ i ≤ ell, every connected induced set containing that vertex and omitting the center is an interval on that arm. Its left endpoint has i choices and its right endpoint ell - i + 1 choices, giving i(ell - i + 1). When the center is included, the three arms meet the set in initial segments. The third segment must reach i, so has ell - i + 1 choices, and the first and second segments have respectively 2 and k + 1 length choices, including empty segments. These two disjoint cases exhaust all sets, giving w(i) = (i + c)(ell - i + 1). For ell ≥ c + 2, choose distances 1 and j = ell - c, with 2 ≤ j ≤ ell. Their counts are w(1) = (c + 1)ell and w(j) = ell(c + 1), hence equal. Make two binary labelings with the unique red point at 1 or j and all remaining vertices blue. Because red plus blue in each set equals its cardinality, red plus blue total is label-independent. Red equality entails blue equality, giving equal entire vectors. The center uniquely has degree three, so every automorphism fixes it and preserves distance from it. No automorphism maps the first unique red vertex to the second. For each fixed k > 1 choose B = c + 1. Every ell > B meets the threshold and fails at alphabet size two. This disproves the entire frozen existential-universal-existential claim for all k. The later written proof has this complete quantifier scope. The fixed upstream rooted incidence theorem is general, and the two collision theorems are limited to k = 4, ell = 20m + 7 with m ≥ 1. An unbounded bad subsequence leaves the possible existence of unbounded good lengths unresolved. The saved reference roles and original open-question form accurately record the distinct evidence. Full formal verification of the negation is pending.",
+  "source_digest": "ddf8dbd0fd3c17af024a1b232db609ace35fa1fa383cb6045cf7ba0592ca25ad",
+  "target_id": "proposition"
+}
