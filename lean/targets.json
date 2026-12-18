@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "e8094272b14a9e5a87abc065b8c624d3927fec8088a9972f48037e3582dbda53",
-      "source": {
-        "revision": "82c327844ed6815f047c6cde54c866f7fc9077cd",
-        "path": "README.md",
-        "sha256": "ddf8dbd0fd3c17af024a1b232db609ace35fa1fa383cb6045cf7ba0592ca25ad",
-        "authors": [
-          "Antoine Dailly",
-          "Tuomo Lehtilä"
-        ],
-        "locator": "Section 6, printed p. 28, sum reconstruction using the total sum printed in Definition 1, p. 3.",
-        "prior_credit": "Antoine Dailly and Tuomo Lehtilä posed the question. Trureturing proves the general total composition count and supplies collisions for the fixed second arm length four. The argument posted by loning on 18 December 2026 and credited to Codex applies that count to every fixed second arm length greater than one."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist an integer $k>1$ such that for every integer $B\\ge 0$ there is an integer $\\ell>B$ with the following property? Let $G=S_{1,k,\\ell}$. For every finite alphabet with at least two symbols, any two vertex labelings with the same total sum of compositions over all nonempty connected induced subgraphs admit a label-preserving automorphism of $G$.",
@@ -36,7 +23,44 @@
           "title": "用单个成分总和重构有任意长臂的细分星",
           "value": "判断单个成分总和能否为某个含任意长臂的细分星族保留重构任意标记所需的信息。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Bound zero forces a positive third arm. The first arm is one, the second at least two, and equal lengths are allowed. The alphabet size two is included. Empty sets are excluded by connectedness, and singleton and full vertex sets contribute. The disproof threshold ell ≥ 2(k + 1) + 2 makes both one-red positions valid and distinct.",
+        "correspondence": {
+          "conclusion": "For every admissible pair with equal total composition, the graph admits an automorphism mapping the first labeling to the second while preserving symbols at corresponding vertices.",
+          "correspondence": "The English manuscript and same-revision Chinese metadata preserve all quantifiers, graph, composition counts and implication. Naturals represent the restricted integers and Fin q represents a finite alphabet up to symbol bijection. Function equality and SimpleGraph.Iso with its vertex-label equation implement the premise and conclusion.",
+          "definitions": "Section 1.3 gives the center and three branch lengths. The dependent finite sum of arm positions plus optional center with consecutive-position edges models it. The inner indicator sum counts each symbol occurrence in a connected induced set. The outer sum ranges over all such sets.",
+          "hypotheses": "The second arm has integer length greater than one, each nonnegative integer bound must admit a third arm strictly longer than itself, the alphabet is finite with at least two symbols, and both labelings are arbitrary functions on the chosen graph. The equality premise compares the entire total vector.",
+          "reviewer": "site-review-VNCwLeQClhgrtn4_G8F9TGnpKL_EbJ4apkvfyrZObgA",
+          "scope": "The fixed-k, unbounded-ell interpretation makes explicit the informal question in Section 6. It selects the single printed total of Definition 1. The paper uses separate size queries in Theorem 21. A size-wise sum and the full multiset carry different information and have independent targets. The complete written disproof covers the frozen branch and the upstream collisions cover a proper subset.",
+          "source_statement": "Dailly and Lehtilä, arXiv:2504.00169v1, Section 6, printed p. 28, asks if any other subdivided star S1,k,ℓ with k > 1 is (sum)-reconstructable when ℓ can be large. Definition 1, p. 3, prints S(G) as the sum of St(G) from size one to the vertex count. Definition 2 defines sum-reconstructable. The frozen question uses the printed total and one fixed second arm with an unbounded set of third-arm lengths."
+        },
+        "dependencies": "Paper v1 Section 6 page 28, Definitions 1 and 2 page 3, and Section 1.3 page 4 support the target. Fixed LiteralSum.lean at f756fd7a6fd9869b09ad875b9114a42b6a8d663d gives the rooted count and specialized collision. Issue comment 7826589141 gives the general written negation. The target uses Mathlib interfaces. Formal elaboration and proof checking are server-side tasks.",
+        "domains": "Lengths k and ell and bound are natural numbers with k > 1 and ell > bound. Vertices are the center plus pairs of an arm index in Fin 3 and a position below its length. Alphabet size q is at least two, symbols are Fin q, labelings are total functions, and all counts are naturals.",
+        "evidence": {
+          "audit_sha256": "e70b9bd9cce23d0b9fd95691e84693d4a6fc4a2868eaa12e7aebae4141a85478",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f2c58064875407fcd9cac162380c252fc51913b5949fcf05b7f6fa9970c51ed1"
+        },
+        "nonvacuity": "Admissible lengths, graphs and labelings exist. Identical labelings satisfy the equality premise and the identity satisfies the conclusion. In a concrete failed instance k = 2, ell = 8, q = 2, single red vertices at distances one and two have red total 56 and cannot correspond under any graph automorphism.",
+        "preparer": "site-publication-82c327844ed6815f047c6cde54c866f7fc9077cd",
+        "reviewer": "site-review-VNCwLeQClhgrtn4_G8F9TGnpKL_EbJ4apkvfyrZObgA",
+        "source_sha256": "ddf8dbd0fd3c17af024a1b232db609ace35fa1fa383cb6045cf7ba0592ca25ad",
+        "target_digest": "e8094272b14a9e5a87abc065b8c624d3927fec8088a9972f48037e3582dbda53"
+      },
+      "source": {
+        "authors": [
+          "Antoine Dailly",
+          "Tuomo Lehtilä"
+        ],
+        "locator": "Section 6, printed p. 28, sum reconstruction using the total sum printed in Definition 1, p. 3.",
+        "path": "README.md",
+        "prior_credit": "Antoine Dailly and Tuomo Lehtilä posed the question. Trureturing proves the general total composition count and supplies collisions for the fixed second arm length four. The argument posted by loning on 18 December 2026 and credited to Codex applies that count to every fixed second arm length greater than one.",
+        "revision": "82c327844ed6815f047c6cde54c866f7fc9077cd",
+        "sha256": "ddf8dbd0fd3c17af024a1b232db609ace35fa1fa383cb6045cf7ba0592ca25ad"
+      },
+      "state": "ready",
+      "target_digest": "e8094272b14a9e5a87abc065b8c624d3927fec8088a9972f48037e3582dbda53"
     }
   }
 }
