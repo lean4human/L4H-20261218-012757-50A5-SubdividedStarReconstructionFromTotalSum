@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261218-012757-50A5-SubdividedStarReconstructionFromTotalSum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "e8094272b14a9e5a87abc065b8c624d3927fec8088a9972f48037e3582dbda53",
+      "source": {
+        "revision": "82c327844ed6815f047c6cde54c866f7fc9077cd",
+        "path": "README.md",
+        "sha256": "ddf8dbd0fd3c17af024a1b232db609ace35fa1fa383cb6045cf7ba0592ca25ad",
+        "authors": [
+          "Antoine Dailly",
+          "Tuomo Lehtilä"
+        ],
+        "locator": "Section 6, printed p. 28, sum reconstruction using the total sum printed in Definition 1, p. 3.",
+        "prior_credit": "Antoine Dailly and Tuomo Lehtilä posed the question. Trureturing proves the general total composition count and supplies collisions for the fixed second arm length four. The argument posted by loning on 18 December 2026 and credited to Codex applies that count to every fixed second arm length greater than one."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there exist an integer $k>1$ such that for every integer $B\\ge 0$ there is an integer $\\ell>B$ with the following property? Let $G=S_{1,k,\\ell}$. For every finite alphabet with at least two symbols, any two vertex labelings with the same total sum of compositions over all nonempty connected induced subgraphs admit a label-preserving automorphism of $G$.",
+          "title": "Reconstruction of subdivided stars from a single total composition sum",
+          "value": "Determine whether a single composition total reconstructs every labeling on some family with a fixed second arm longer than one and arbitrarily long third arms."
+        },
+        "zh": {
+          "statement": "是否存在整数 $k>1$，使得对每个整数 $B\\ge 0$，都有整数 $\\ell>B$ 满足以下性质？设 $G=S_{1,k,\\ell}$。对任意至少有两个符号的有限字母表，如果两种顶点标记在所有非空连通诱导子图上的成分向量总和相同，它们就能通过 $G$ 的一个保标记自同构对应。",
+          "title": "用单个成分总和重构有任意长臂的细分星",
+          "value": "判断单个成分总和能否为某个含任意长臂的细分星族保留重构任意标记所需的信息。"
+        }
+      }
+    }
+  }
 }
