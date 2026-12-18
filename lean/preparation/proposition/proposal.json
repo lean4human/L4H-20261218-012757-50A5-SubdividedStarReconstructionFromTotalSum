@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist an integer $k>1$ such that for every integer $B\\ge 0$ there is an integer $\\ell>B$ with the following property?",
+      "id": "unbounded_family",
+      "lean_fragment": "  ∃ k : ℕ, 1 < k ∧ ∀ bound : ℕ, ∃ ell : ℕ, bound < ell ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph $S_{1,k,\\ell}$ is a center joined to the endpoints of three paths with $1$, $k$ and $\\ell$ vertices.",
+      "id": "spider_graph",
+      "lean_fragment": "  let Vertex (lengths : Fin 3 → ℕ) := Option (Σ arm : Fin 3, Fin (lengths arm))\n  let spider (lengths : Fin 3 → ℕ) : SimpleGraph (Vertex lengths) :=\n    { Adj := fun u v => match u, v with\n        | none, none => False\n        | none, some q => q.2.val = 0\n        | some p, none => p.2.val = 0\n        | some p, some q => p.1 = q.1 ∧\n            (p.2.val + 1 = q.2.val ∨ q.2.val + 1 = p.2.val)\n      symm := by\n        constructor\n        intro u v h\n        cases u <;> cases v\n        · exact h\n        · exact h\n        · exact h\n        · exact ⟨h.1.symm, h.2.symm⟩\n      loopless := by\n        constructor\n        intro u h\n        obtain _ | ⟨a, j⟩ := u\n        · exact h\n        · change a = a ∧ (j.val + 1 = j.val ∨ j.val + 1 = j.val) at h\n          omega }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $G=S_{1,k,\\ell}$.",
+      "id": "arm_lengths",
+      "lean_fragment": "  let lengths (k ell : ℕ) : Fin 3 → ℕ := ![1, k, ell]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every finite alphabet with at least two symbols, any two vertex labelings",
+      "id": "finite_alphabet",
+      "lean_fragment": "    ∀ q : ℕ, 2 ≤ q → ∀ label₁ label₂ : Vertex (lengths k ell) → Fin q,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The composition of a nonempty connected induced vertex set counts each alphabet symbol on its vertices.",
+      "id": "composition_count",
+      "lean_fragment": "  let totalComposition {V Symbol : Type} [Fintype V]\n      (G : SimpleGraph V) (label : V → Symbol) (symbol : Symbol) : ℕ := by\n    classical\n    exact ∑ U ∈ Finset.univ.filter\n      (fun U : Finset V => (G.induce (U : Set V)).Connected),\n      ∑ v ∈ U, if label v = symbol then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Definition 1 prints the total of these vectors over all sizes. There is a single observed vector for each labeling, with one coordinate per symbol.",
+      "id": "single_total",
+      "lean_fragment": "  let totalComposition {V Symbol : Type} [Fintype V]\n      (G : SimpleGraph V) (label : V → Symbol) (symbol : Symbol) : ℕ := by\n    classical\n    exact ∑ U ∈ Finset.univ.filter\n      (fun U : Finset V => (G.induce (U : Set V)).Connected),\n      ∑ v ∈ U, if label v = symbol then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with the same total sum of compositions over all nonempty connected induced subgraphs",
+      "id": "equal_observation",
+      "lean_fragment": "      totalComposition (spider (lengths k ell)) label₁ =\n        totalComposition (spider (lengths k ell)) label₂ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "admit a label-preserving automorphism of $G$.",
+      "id": "label_isomorphism",
+      "lean_fragment": "      ∃ e : SimpleGraph.Iso (spider (lengths k ell)) (spider (lengths k ell)),\n        ∀ v, label₁ v = label₂ (e v)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-82c327844ed6815f047c6cde54c866f7fc9077cd",
+  "reading": {
+    "en": {
+      "contribution": "The frozen statement precisely expresses the printed total-composition reading for every finite alphabet with at least two symbols. The written argument gives two binary labelings with identical totals and red vertices at different distances from the center on every sufficiently long third arm. This settles the selected mathematical question negatively. Formal verification of the complete negation remains the proof task.",
+      "credit": "Antoine Dailly and Tuomo Lehtilä posed the question in the first version of Reconstructing graphs with subgraph compositions. Trureturing supplies a general rooted incidence formula and a collision for one specified family of lengths. The complete written disproof for every fixed second arm was derived by Codex and posted by loning in Lean4Human issue 84 on 18 December 2026.",
+      "motivation": "In graph models of polymer information storage, a known graph carries symbols at its vertices. Composition measurements count symbols in connected pieces of the graph. The authors ask whether subdivided stars with a fixed second branch longer than one and arbitrarily long third branches preserve all label information in a single aggregate composition measurement.",
+      "statement": "Does there exist an integer $k>1$ such that for every integer $B\\ge 0$ there is an integer $\\ell>B$ with the following property? Let $G=S_{1,k,\\ell}$. For every finite alphabet with at least two symbols, any two vertex labelings with the same total sum of compositions over all nonempty connected induced subgraphs admit a label-preserving automorphism of $G$.",
+      "title": "Reconstruction of subdivided stars from a single total composition sum"
+    },
+    "zh": {
+      "contribution": "本命题精确表述定义中印出的单个成分总和读法，涵盖所有至少有两个符号的有限字母表。书面论证在第三臂充分长时，把唯一红点放在到中心距离不同的两个位置，构造无法通过自同构对应但成分总和完全相同的标记，从而给出否定答案。完整否证仍待 Lean 形式化验证。",
+      "credit": "Antoine Dailly 和 Tuomo Lehtilä 在《用子图组成重构图》第一版中提出这一问题。Trureturing 给出通用的含指定顶点的连通诱导子图计数公式，以及一个特定臂长族的反例。适用于每个固定第二臂长度的完整书面否证由 Codex 推导，loning 于 2026 年 12 月 18 日在 Lean4Human 第 84 号议题中发布。",
+      "motivation": "在基于图的聚合物信息存储模型中，符号标记在已知结构的图的顶点上。成分测量统计图的连通部分含有的各类符号。作者追问，固定一条长度大于一的短臂后，能否找到第三臂任意长的细分星，仅凭一次成分总和就恢复所有顶点标记。",
+      "statement": "是否存在整数 $k>1$，使得对每个整数 $B\\ge 0$，都有整数 $\\ell>B$ 满足以下性质？设 $G=S_{1,k,\\ell}$。对任意至少有两个符号的有限字母表，如果两种顶点标记在所有非空连通诱导子图上的成分向量总和相同，它们就能通过 $G$ 的一个保标记自同构对应。",
+      "title": "用单个成分总和重构有任意长臂的细分星"
+    }
+  },
+  "repository": "lean4human/L4H-20261218-012757-50A5-SubdividedStarReconstructionFromTotalSum",
+  "review_scope": {
+    "boundary_cases": "Bound zero forces a positive third arm. The first arm is one, the second at least two, and equal lengths are allowed. The alphabet size two is included. Empty sets are excluded by connectedness, and singleton and full vertex sets contribute. The disproof threshold ell ≥ 2(k + 1) + 2 makes both one-red positions valid and distinct.",
+    "correspondence": {
+      "conclusion": "For every admissible pair with equal total composition, the graph admits an automorphism mapping the first labeling to the second while preserving symbols at corresponding vertices.",
+      "correspondence": "The English manuscript and same-revision Chinese metadata preserve all quantifiers, graph, composition counts and implication. Naturals represent the restricted integers and Fin q represents a finite alphabet up to symbol bijection. Function equality and SimpleGraph.Iso with its vertex-label equation implement the premise and conclusion.",
+      "definitions": "Section 1.3 gives the center and three branch lengths. The dependent finite sum of arm positions plus optional center with consecutive-position edges models it. The inner indicator sum counts each symbol occurrence in a connected induced set. The outer sum ranges over all such sets.",
+      "hypotheses": "The second arm has integer length greater than one, each nonnegative integer bound must admit a third arm strictly longer than itself, the alphabet is finite with at least two symbols, and both labelings are arbitrary functions on the chosen graph. The equality premise compares the entire total vector.",
+      "reviewer": "site-review-VNCwLeQClhgrtn4_G8F9TGnpKL_EbJ4apkvfyrZObgA",
+      "scope": "The fixed-k, unbounded-ell interpretation makes explicit the informal question in Section 6. It selects the single printed total of Definition 1. The paper uses separate size queries in Theorem 21. A size-wise sum and the full multiset carry different information and have independent targets. The complete written disproof covers the frozen branch and the upstream collisions cover a proper subset.",
+      "source_statement": "Dailly and Lehtilä, arXiv:2504.00169v1, Section 6, printed p. 28, asks if any other subdivided star S1,k,ℓ with k > 1 is (sum)-reconstructable when ℓ can be large. Definition 1, p. 3, prints S(G) as the sum of St(G) from size one to the vertex count. Definition 2 defines sum-reconstructable. The frozen question uses the printed total and one fixed second arm with an unbounded set of third-arm lengths."
+    },
+    "dependencies": "Paper v1 Section 6 page 28, Definitions 1 and 2 page 3, and Section 1.3 page 4 support the target. Fixed LiteralSum.lean at f756fd7a6fd9869b09ad875b9114a42b6a8d663d gives the rooted count and specialized collision. Issue comment 7826589141 gives the general written negation. The target uses Mathlib interfaces. Formal elaboration and proof checking are server-side tasks.",
+    "domains": "Lengths k and ell and bound are natural numbers with k > 1 and ell > bound. Vertices are the center plus pairs of an arm index in Fin 3 and a position below its length. Alphabet size q is at least two, symbols are Fin q, labelings are total functions, and all counts are naturals.",
+    "nonvacuity": "Admissible lengths, graphs and labelings exist. Identical labelings satisfy the equality premise and the identity satisfies the conclusion. In a concrete failed instance k = 2, ell = 8, q = 2, single red vertices at distances one and two have red total 56 and cannot correspond under any graph automorphism.",
+    "preparer": "site-publication-82c327844ed6815f047c6cde54c866f7fc9077cd",
+    "reviewer": "site-review-VNCwLeQClhgrtn4_G8F9TGnpKL_EbJ4apkvfyrZObgA",
+    "source_sha256": "ddf8dbd0fd3c17af024a1b232db609ace35fa1fa383cb6045cf7ba0592ca25ad",
+    "target_digest": "e8094272b14a9e5a87abc065b8c624d3927fec8088a9972f48037e3582dbda53"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Antoine Dailly",
+      "Tuomo Lehtilä"
+    ],
+    "locator": "Section 6, printed p. 28, sum reconstruction using the total sum printed in Definition 1, p. 3.",
+    "path": "README.md",
+    "prior_credit": "Antoine Dailly and Tuomo Lehtilä posed the question. Trureturing proves the general total composition count and supplies collisions for the fixed second arm length four. The argument posted by loning on 18 December 2026 and credited to Codex applies that count to every fixed second arm length greater than one.",
+    "revision": "82c327844ed6815f047c6cde54c866f7fc9077cd",
+    "sha256": "ddf8dbd0fd3c17af024a1b232db609ace35fa1fa383cb6045cf7ba0592ca25ad"
+  },
+  "source_digest": "ddf8dbd0fd3c17af024a1b232db609ace35fa1fa383cb6045cf7ba0592ca25ad",
+  "sources": {
+    "README.md": {
+      "sha256": "ddf8dbd0fd3c17af024a1b232db609ace35fa1fa383cb6045cf7ba0592ca25ad"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected\nimport Mathlib.Data.Fin.VecNotation\nimport Mathlib.Data.Fintype.Option\nimport Mathlib.Data.Fintype.Powerset\nimport Mathlib.Data.Fintype.Sigma\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\n\n/-- The printed total-sum reading of Dailly and Lehtilä, §6, p. 28. -/\ndef wishpool_target_prop : Prop :=\n  -- The center is `none`. Each arm is indexed by distance from the center minus one.\n  let Vertex (lengths : Fin 3 → ℕ) := Option (Σ arm : Fin 3, Fin (lengths arm))\n  let spider (lengths : Fin 3 → ℕ) : SimpleGraph (Vertex lengths) :=\n    { Adj := fun u v => match u, v with\n        | none, none => False\n        | none, some q => q.2.val = 0\n        | some p, none => p.2.val = 0\n        | some p, some q => p.1 = q.1 ∧\n            (p.2.val + 1 = q.2.val ∨ q.2.val + 1 = p.2.val)\n      symm := by\n        constructor\n        intro u v h\n        cases u <;> cases v\n        · exact h\n        · exact h\n        · exact h\n        · exact ⟨h.1.symm, h.2.symm⟩\n      loopless := by\n        constructor\n        intro u h\n        obtain _ | ⟨a, j⟩ := u\n        · exact h\n        · change a = a ∧ (j.val + 1 = j.val ∨ j.val + 1 = j.val) at h\n          omega }\n  -- Sum one symbol coordinate over connected induced sets of all sizes.\n  let totalComposition {V Symbol : Type} [Fintype V]\n      (G : SimpleGraph V) (label : V → Symbol) (symbol : Symbol) : ℕ := by\n    classical\n    exact ∑ U ∈ Finset.univ.filter\n      (fun U : Finset V => (G.induce (U : Set V)).Connected),\n      ∑ v ∈ U, if label v = symbol then 1 else 0\n  let lengths (k ell : ℕ) : Fin 3 → ℕ := ![1, k, ell]\n  ∃ k : ℕ, 1 < k ∧ ∀ bound : ℕ, ∃ ell : ℕ, bound < ell ∧\n    ∀ q : ℕ, 2 ≤ q → ∀ label₁ label₂ : Vertex (lengths k ell) → Fin q,\n      totalComposition (spider (lengths k ell)) label₁ =\n        totalComposition (spider (lengths k ell)) label₂ →\n      ∃ e : SimpleGraph.Iso (spider (lengths k ell)) (spider (lengths k ell)),\n        ∀ v, label₁ v = label₂ (e v)\n",
+    "state": "preparing",
+    "target_digest": "e8094272b14a9e5a87abc065b8c624d3927fec8088a9972f48037e3582dbda53"
+  },
+  "target_id": "proposition"
+}
