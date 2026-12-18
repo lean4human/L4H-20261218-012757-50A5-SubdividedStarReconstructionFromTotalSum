@@ -280,17 +280,58 @@ private theorem Dailly50A5.counterexample (k ell : ℕ) (hk : 1 < k)
     rw [hSecond] at hDistance
     omega
 
+-- Name the literal graph from the frozen proposition.
+private abbrev Dailly50A5.targetSpider (lengths : Fin 3 → ℕ) : SimpleGraph (Vertex lengths) :=
+  { Adj := fun u v => match u, v with
+      | none, none => False
+      | none, some q => q.2.val = 0
+      | some p, none => p.2.val = 0
+      | some p, some q => p.1 = q.1 ∧
+          (p.2.val + 1 = q.2.val ∨ q.2.val + 1 = p.2.val)
+    symm := by
+      constructor
+      intro u v h
+      cases u <;> cases v
+      · exact h
+      · exact h
+      · exact h
+      · exact ⟨h.1.symm, h.2.symm⟩
+    loopless := by
+      constructor
+      intro u h
+      obtain _ | ⟨a, j⟩ := u
+      · exact h
+      · change a = a ∧ (j.val + 1 = j.val ∨ j.val + 1 = j.val) at h
+        omega }
+
+private theorem Dailly50A5.targetSpider_eq (lengths : Fin 3 → ℕ) :
+    Dailly50A5.targetSpider lengths = spider lengths := by
+  apply SimpleGraph.adj_inj.mp
+  funext u v
+  cases u <;> cases v <;> rfl
+
+private def Dailly50A5.Reconstructs {V : Type} [Fintype V] (G : SimpleGraph V) (q : ℕ) : Prop :=
+  ∀ label₁ label₂ : V → Fin q,
+    Dailly50A5.total G label₁ = Dailly50A5.total G label₂ →
+    ∃ e : SimpleGraph.Iso G G, ∀ v, label₁ v = label₂ (e v)
+
+private theorem Dailly50A5.disproof_at (k ell : ℕ) (hk : 1 < k)
+    (hell : 2 * (k + 1) + 1 < ell) :
+    ¬ Dailly50A5.Reconstructs (Dailly50A5.targetSpider (Dailly50A5.lengths k ell)) 2 := by
+  have hUpstream : ¬ Dailly50A5.Reconstructs (spider (Dailly50A5.lengths k ell)) 2 := by
+    intro hReconstruct
+    obtain ⟨label₁, label₂, hEqual, hNoIso⟩ := Dailly50A5.counterexample k ell hk hell
+    exact hNoIso (hReconstruct label₁ label₂ hEqual)
+  exact Eq.mpr
+    (congrArg (fun G : SimpleGraph (Vertex (Dailly50A5.lengths k ell)) =>
+      ¬ Dailly50A5.Reconstructs G 2)
+      (Dailly50A5.targetSpider_eq (Dailly50A5.lengths k ell))) hUpstream
+
 theorem wishpool_disproof : ¬ wishpool_target_prop := by
   intro h
   unfold wishpool_target_prop at h
   obtain ⟨k, hk, hBound⟩ := h
-  let c := 2 * (k + 1)
-  obtain ⟨ell, hell, hReconstruct⟩ := hBound (c + 1)
-  change ∀ q : ℕ, 2 ≤ q →
-      ∀ label₁ label₂ : Vertex (Dailly50A5.lengths k ell) → Fin q,
-        Dailly50A5.total (spider (Dailly50A5.lengths k ell)) label₁ =
-          Dailly50A5.total (spider (Dailly50A5.lengths k ell)) label₂ →
-        ∃ e : spider (Dailly50A5.lengths k ell) ≃g spider (Dailly50A5.lengths k ell),
-          ∀ v, label₁ v = label₂ (e v) at hReconstruct
-  obtain ⟨label₁, label₂, hEqual, hNoIso⟩ := Dailly50A5.counterexample k ell hk hell
-  exact hNoIso (hReconstruct 2 le_rfl label₁ label₂ hEqual)
+  obtain ⟨ell, hell, hReconstruct⟩ := hBound (2 * (k + 1) + 1)
+  apply Dailly50A5.disproof_at k ell hk hell
+  unfold Dailly50A5.Reconstructs Dailly50A5.total
+  exact hReconstruct 2 le_rfl
